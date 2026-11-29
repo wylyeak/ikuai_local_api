@@ -16,6 +16,6 @@ ikuai_cli query-ssl
 ikuai_cli update-ssl --publickey /path/to/fullchain.pem --privatekey /path/to/privkey.pem --enable
 ```
 
-`--url` 覆盖 `ROUTER_URL`，两者都优先于旧的 `--ip` / `--port`。管理端启用了 HTTP 到 HTTPS 跳转时，直接指定最终 HTTPS 地址及端口。默认验证 HTTPS 证书，可用 `REQUESTS_CA_BUNDLE` 指定受信任的 CA 文件。首次安装证书时，如果路由器仍使用无法验证的出厂证书，可在可信内网上临时使用 `--insecure`。
+`--url` 覆盖 `ROUTER_URL`，两者都优先于旧的 `--ip` / `--port`。管理端启用了 HTTP 到 HTTPS 跳转时，直接指定最终 HTTPS 地址及端口。CLI 默认跳过 HTTPS 证书校验，以便在内网上管理使用出厂证书的路由器。可用 `--no-insecure` 启用校验，并通过 `REQUESTS_CA_BUNDLE` 指定受信任的 CA 文件。
 
 `query-ssl` 打印路由器返回的证书配置，可能包含私钥，请勿将其输出写入日志。

@@ -24,7 +24,7 @@ def query_ssl(
     ip: str = typer.Option(None, help="IP", envvar="ROUTER_IP"),
     port: int = typer.Option(80, help="HTTP 端口"),
     url: str = typer.Option(None, help="完整管理地址，例如 https://192.168.1.1:8443", envvar="ROUTER_URL"),
-    insecure: bool = typer.Option(False, help="跳过 HTTPS 证书验证"),
+    insecure: bool = typer.Option(True, "--insecure/--no-insecure", help="跳过 HTTPS 证书验证"),
 ):
     result = call_router(username, password, ip, port, url, insecure, "show", {})
     typer.echo(result)
@@ -40,7 +40,7 @@ def update_ssl(
     privateKey: str = typer.Option(..., "--privatekey", "--privateKey", help="private key"),
     enable: bool = typer.Option(..., help="是否启用"),
     url: str = typer.Option(None, help="完整管理地址，例如 https://192.168.1.1:8443", envvar="ROUTER_URL"),
-    insecure: bool = typer.Option(False, help="跳过 HTTPS 证书验证"),
+    insecure: bool = typer.Option(True, "--insecure/--no-insecure", help="跳过 HTTPS 证书验证"),
 ):
     params = {
         "ca": encode_ssl(ssl_read(publicKey)),
