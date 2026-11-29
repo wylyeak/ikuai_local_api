@@ -11,7 +11,7 @@ def encode_password(password):
 
 
 def encode_pass(password):
-    d = ("salt_11" + password).encode("ASCII")
+    d = ("salt_11" + password).encode("utf-8")
     return base64.b64encode(d).decode()
 
 
